@@ -1,0 +1,21 @@
+name: Build FAP
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Flipper Application
+        id: build_fap
+        uses: flipperdevices/flipperzero-ufbt-action@v0.1.3
+        with:
+          sdk-channel: release # Change to 'dev' or 'rc' if needed
+
+      - name: Upload FAP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-fap
+          path: ${{ steps.build_fap.outputs.fap-artifacts }}
