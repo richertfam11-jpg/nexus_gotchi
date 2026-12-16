@@ -1,0 +1,10 @@
+App(
+    appid="nexus_gotchi",
+    name="Nexus Gotchi",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="nexus_gotchi_app",
+    stack_size=2 * 1024,
+    fap_category="Games",
+    fap_version="1.0",
+    sources=["nexus_gotchi.c"],
+)
